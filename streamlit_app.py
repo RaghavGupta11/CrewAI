@@ -1,5 +1,5 @@
 from crewai import Agent, Task, Crew, LLM
-from crewai_tools import SerperDevTool
+from crewai_tools import BrowserTool
 import streamlit as st
 from dotenv import load_dotenv
 import os
@@ -38,11 +38,12 @@ with st.expander("ℹ️ How to use"):
 # Generation function
 def generate_content(topic):
     llm = LLM(
-        model="openrouter/mistralai/mistral-7b-instruct",  # ✅ Use a model from OpenRouter
-        api_key=os.getenv("OPENROUTER_API_KEY")            # ✅ Make sure .env is loaded
+        model="openrouter/mistralai/mistral-7b-instruct",  
+        api_key=os.getenv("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"),  
+         provider="openrouter"      
     )
 
-    search_tool = SerperDevTool(n_results=10)
+    search_tool = BrowserToolTool(n_results=10)
 
     # Research Agent
     senior_research_analyst = Agent(

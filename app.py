@@ -1,5 +1,5 @@
 from crewai import Agent, Task, Crew, LLM
-from crewai_tools import SerperDevTool
+from crewai_tools import BrowserTool
 import os
 
 from dotenv import load_dotenv
@@ -8,21 +8,16 @@ load_dotenv()
 
 topic = "Medical Industry using generative AI"
 
-#Tool 1
-from crewai import LLM
-from dotenv import load_dotenv
-import os
-
-load_dotenv()
-
 llm = LLM(
-    model="openrouter/mistralai/mistral-7b-instruct",  
-    api_key=os.getenv("OPENROUTER_API_KEY"),
+    api_key="os.getenv('OPEN_ROUTER_API_KEY')",  
+    provider="openrouter",
+    model="mistralai/mistral-7b-instruct",       
+    temperature=0.5
 )
 
 
 #Tool 2
-serper = SerperDevTool(n = 10)
+serper = BrowserTool()
 
 #Agent 1
 senior_research_analyst = Agent(
@@ -40,7 +35,7 @@ senior_research_analyst = Agent(
                    "information accessible and actionable.",
     allow_delegation = False,
     verbose = True,
-    tools = [serper],
+    tools = [search_tool],
     llm = llm,
 )
 
@@ -109,9 +104,9 @@ writing_task = Task(
 crew = Crew(
     agents = [senior_research_analyst, content_writer],
     tasks = [research_tasks, writing_task],
-    verbose = True,
+    verbose = True
 )
 
-result = crew.kickoff(inputs = {"topic" : topic})
+result = crew.kickoff(inputs = {"topic": topic})
 
 print (result)
